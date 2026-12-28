@@ -1,0 +1,124 @@
+// Version: 4.0.0
+type AccessControlState__201339279 =
+  {
+    var adminAssigned : Bool;
+    userRoles : Map__230067015<Principal, UserRole__91647283>
+  };
+type Category__1050980832 = {#estateSaleCompany; #upcomingEstateSale};
+type Category__180194775 = {#estateSaleCompany; #upcomingEstateSale};
+type Category__767576257 = {#estateSaleCompany; #upcomingEstateSale};
+type Data__44217153<K, V> = {var count : Nat__227979830; kvs : [var ?(K, V)]};
+type Internal__283199666<K, V> =
+  {children : [var ?Node__204828119<K, V>]; data : Data__44217153<K, V>};
+type Leaf__598469445<K, V> = {data : Data__44217153<K, V>};
+type List__355132335<T> =
+  {
+    var blockIndex : Nat__227979830;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__227979830
+  };
+type List__836382695<T> = List__355132335<T>;
+type ListingId__58075594 = Nat;
+type ListingId__756422582 = ListingId__58075594;
+type Listing__1051136575 =
+  {
+    businessName : Text;
+    category : Category__180194775;
+    createdAt : Int;
+    email : ?Text;
+    id : Nat;
+    location : Text;
+    phone : ?Text;
+    saleDate : ?Text;
+    shortDescription : Text;
+    website : Text
+  };
+type Listing__798123527 =
+  {
+    businessName : Text;
+    category : Category__767576257;
+    createdAt : Timestamp__708849965;
+    email : ?Text;
+    id : ListingId__756422582;
+    location : Text;
+    phone : ?Text;
+    saleDate : ?Text;
+    saleEndDate : ?Text;
+    shortDescription : Text;
+    website : Text
+  };
+type Map__230067015<K, V> = Map__405889023<K, V>;
+type Map__405889023<K, V> = Map__603270868<K, V>;
+type Map__603270868<K, V> =
+  {var root : Node__204828119<K, V>; var size : Nat__227979830};
+type Nat__227979830 = Nat__920180692;
+type Nat__920180692 = Nat;
+type NewActor__228724701 =
+  {
+    accessControlState : AccessControlState__201339279;
+    listings : List__836382695<NewListing__764695154>;
+    state : {var nextListingId : Nat}
+  };
+type NewActor__407567843 =
+  {
+    accessControlState : AccessControlState__201339279;
+    listings : List__836382695<Listing__1051136575>;
+    state : {var nextListingId : Nat}
+  };
+type NewListing__764695154 =
+  {
+    businessName : Text;
+    category : Category__1050980832;
+    createdAt : Int;
+    email : ?Text;
+    id : Nat;
+    location : Text;
+    phone : ?Text;
+    saleDate : ?Text;
+    saleEndDate : ?Text;
+    shortDescription : Text;
+    website : Text
+  };
+type Node__204828119<K, V> =
+  {#internal : Internal__283199666<K, V>; #leaf : Leaf__598469445<K, V>};
+type OldActor__1046588177 = {};
+type OldActor__187271927 =
+  {
+    accessControlState : AccessControlState__201339279;
+    listings : List__836382695<OldListing__899660579>;
+    state : {var nextListingId : Nat}
+  };
+type OldListing__899660579 =
+  {
+    businessName : Text;
+    category : Category__1050980832;
+    createdAt : Int;
+    email : ?Text;
+    id : Nat;
+    location : Text;
+    phone : ?Text;
+    saleDate : ?Text;
+    shortDescription : Text;
+    website : Text
+  };
+type Timestamp__301639476 = Int;
+type Timestamp__708849965 = Timestamp__301639476;
+type UserRole__91647283 = {#admin; #guest; #user};
+{
+  "20260920_120000" : (_old : OldActor__1046588177) -> NewActor__407567843;
+  "20260920_130000" : (old : OldActor__187271927) -> NewActor__228724701
+}
+actor  {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__230067015<Principal, UserRole__91647283>
+    };
+  stable listings :
+    {
+      var blockIndex : Nat__227979830;
+      var blocks : [var [var ?Listing__798123527]];
+      var elementIndex : Nat__227979830
+    };
+  stable state : {var nextListingId : Nat}
+};

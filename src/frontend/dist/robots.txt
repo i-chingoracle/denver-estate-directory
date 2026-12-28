@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+
+Sitemap: https://denver-estate-directory-s8a.caffeine.xyz/sitemap.xml

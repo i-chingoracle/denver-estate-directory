@@ -1,0 +1,150 @@
+type Value = 
+ variant {
+   "bool": bool;
+   float: float64;
+   "int": int;
+   "nat": nat;
+   "null";
+   "text": text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type Timestamp = int;
+type Result__1 = 
+ record {
+   hasMore: bool;
+   rows: vec vec Cell;
+ };
+type Result_4 = 
+ variant {
+   err: Error;
+   ok;
+ };
+type Result_3 = 
+ variant {
+   err: ListingError;
+   ok;
+ };
+type Result_2 = 
+ variant {
+   err: BackupError;
+   ok: text;
+ };
+type Result_1 = 
+ variant {
+   err: BackupError;
+   ok;
+ };
+type Result = 
+ variant {
+   err: ListingError;
+   ok: ListingView;
+ };
+type ListingView = 
+ record {
+   businessName: text;
+   category: Category;
+   createdAt: Timestamp;
+   email: opt text;
+   id: ListingId;
+   isPast: bool;
+   location: text;
+   phone: opt text;
+   saleDate: opt text;
+   saleEndDate: opt text;
+   shortDescription: text;
+   website: text;
+ };
+type ListingInput = 
+ record {
+   businessName: text;
+   category: Category;
+   email: opt text;
+   location: text;
+   phone: opt text;
+   saleDate: opt text;
+   saleEndDate: opt text;
+   shortDescription: text;
+   website: text;
+ };
+type ListingId = nat;
+type ListingError = 
+ variant {
+   invalidInput: text;
+   notAuthorized;
+   notFound: ListingId;
+ };
+type Error = 
+ variant {
+   AmbiguousAttribute: record {
+                         field: text;
+                         sources: vec text;
+                       };
+   FrontendOriginMismatch: record {
+                             expected: vec text;
+                             got: text;
+                           };
+   FrontendOriginsNotConfigured;
+   MalformedCandid;
+   MissingField: text;
+   MixedSsoSources: record {
+                      otherKeys: vec text;
+                      ssoKeys: vec text;
+                    };
+   NoAttributes;
+   Stale: record {ageNs: nat;};
+   UnknownNonce;
+   UntrustedSsoSource: record {domain: text;};
+ };
+type Cell = 
+ record {
+   name: text;
+   value: Value;
+ };
+type Category = 
+ variant {
+   estateSaleCompany;
+   upcomingEstateSale;
+ };
+type BackupError = 
+ variant {
+   invalidDocument: text;
+   invalidFormat: text;
+   notAuthorized;
+ };
+service : {
+  _initialize_access_control: () -> ();
+  _internet_identity_sign_in_finish: () -> (Result_4);
+  _internet_identity_sign_in_start: () -> (blob);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  /// Admin only: create a listing.
+  createListing: (input: ListingInput) -> (Result);
+  /// Admin only: delete a listing.
+  deleteListing: (id: ListingId) -> (Result_3);
+  execute: (qJson: text) -> (Result__1) query;
+  /// Owner only: returns the full directory as a single JSON backup document.
+  exportBackup: () -> (Result_2);
+  /// The fixed owner principal. Public so the frontend can show which
+  /// principal owns the directory.
+  getAdminPrincipal: () -> (principal) query;
+  /// Static Markdown documentation of the backend's public API.
+  getApiDoc: () -> (text) query;
+  getCallerUserRole: () -> (UserRole) query;
+  /// Public directory: a single listing by id.
+  getListing: (id: ListingId) -> (opt ListingView) query;
+  /// Owner only: validates a backup document and replaces the entire directory
+  /// with its contents. All-or-nothing.
+  importBackup: (document: text) -> (Result_1);
+  /// True only for the fixed owner principal. Anonymous and signed-in
+  /// non-owner callers both get `false`; this never traps.
+  isCallerAdmin: () -> (bool) query;
+  /// Public directory: every listing, newest first. Anonymous callers allowed.
+  listListings: () -> (vec ListingView) query;
+  schema: () -> (text) query;
+  /// Admin only: edit an existing listing.
+  updateListing: (id: ListingId, input: ListingInput) -> (Result);
+}
